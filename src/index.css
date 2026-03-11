@@ -1,0 +1,621 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #ff5f00;
+  /* Vibrant Orange */
+  --primary-glow: rgba(255, 95, 0, 0.5);
+  --bg-dark: #41424c;
+  --bg-card: #41424c;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-family: 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 95, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 95, 0, 0.05) 0%, transparent 50%);
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+}
+
+/* Typography */
+h1,
+.header-tag {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+h1:hover,
+.header-tag:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+h1 {
+  margin: 0;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 20px -5px var(--primary-glow);
+  animation: float 4s ease-in-out infinite;
+}
+
+.btn-primary:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 30px -10px var(--primary-glow);
+  filter: brightness(1.1);
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -5px var(--primary-glow);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0px);
+}
+
+/* Game Target */
+.target {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, var(--primary), #cc4c00);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 30px var(--primary-glow);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: appear 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 50;
+  transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.target::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -30px;
+  /* Extra hit area at the bottom as requested */
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
+.cursor-trail {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  transform-origin: center;
+}
+
+/* .target::after removed as it was used for the shrink-border animation */
+
+@keyframes appear {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shrink-border {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Dying Target Effect */
+.target.dying {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+
+.target-half {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--primary), #cc4c00);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  left: 0;
+  pointer-events: none;
+}
+
+.half-top {
+  top: 0;
+  border-radius: 60px 60px 0 0;
+  border-bottom: none;
+  animation: cut-top 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.half-bottom {
+  bottom: 0;
+  border-radius: 0 0 60px 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  animation: cut-bottom 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes cut-top {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-40px) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cut-bottom {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(40px) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.ui-overlay {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  width: 90%;
+  pointer-events: none;
+}
+
+.stat-box {
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pause-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition-smooth);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pause-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.ui-overlay.paused {
+  border-color: var(--primary);
+}
+
+.level-up-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(65, 66, 76, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+}
+
+.level-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 30px var(--primary-glow);
+}
+
+.level-subtitle {
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 2rem;
+}
+
+.goals-container {
+  margin-top: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  width: 100%;
+}
+
+.goals-title {
+  font-size: 0.9rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-align: left;
+}
+
+.goal-item {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  align-items: center;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.goal-points {
+  font-weight: 700;
+  color: white;
+}
+
+.levels-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.levels-table th {
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.levels-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.levels-table tr:last-child td {
+  border-bottom: none;
+}
+
+.levels-table .highlight-row {
+  color: white;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.result-card {
+  padding: 1.5rem 1.75rem;
+  max-width: 360px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.rank-badge {
+  display: inline-block;
+  padding: 0.3rem 1.2rem;
+  background: rgba(255, 95, 0, 0.1);
+  border: 1px solid var(--primary);
+  border-radius: 100px;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  z-index: 100;
+  pointer-events: none;
+  /* Deixa passar cliques para o jogo embaixo */
+}
+
+.app-header h1,
+.app-header .header-tag {
+  pointer-events: auto;
+  /* Permite hover nos textos */
+}
+
+/* .header-tag style consolidated above */
+
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  pointer-events: none;
+  letter-spacing: 0.05em;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .app-header {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  .header-tag {
+    font-size: 0.9rem;
+  }
+
+  .ui-overlay {
+    top: 10px;
+    gap: 0.4rem;
+    padding: 0.5rem 0.8rem;
+    width: 96%;
+    border-radius: 12px;
+  }
+
+  .stat-value {
+    font-size: 1.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+  }
+
+  .pause-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .target {
+    /* Using !important to override inline dynamic size on mobile if too large */
+    width: clamp(40px, var(--target-size), 55px) !important;
+    height: clamp(40px, var(--target-size), 55px) !important;
+  }
+
+  .result-card {
+    padding: 1rem;
+    max-width: 300px;
+    gap: 0.2rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+  }
+
+  .goals-container {
+    padding: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .levels-table {
+    margin-top: 0.5rem;
+  }
+
+  .levels-table th,
+  .levels-table td {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.7rem;
+  }
+
+  .level-title {
+    font-size: 1.6rem;
+  }
+
+  .level-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .btn-primary {
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Extra small devices / Short screens */
+@media (max-width: 380px),
+(max-height: 700px) {
+  .app-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .app-footer {
+    padding: 0.75rem;
+  }
+
+  .ui-overlay {
+    top: 0.5rem;
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .stat-box {
+    min-width: 50px;
+  }
+
+  .stat-value {
+    font-size: 1.1rem;
+  }
+
+  .result-card {
+    max-width: 280px;
+    padding: 0.75rem;
+  }
+
+  .btn-primary {
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+  }
+}
